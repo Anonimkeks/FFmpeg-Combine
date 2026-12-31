@@ -9,27 +9,8 @@ Write-Host "=== ВЫБОР РЕЖИМА ИСХОДНИКА ===" -ForegroundColor
 Write-Host "1. Обработать ОДИН конкретный файл"
 Write-Host "2. Обработать ВСЮ ПАПКУ (пакетный режим)"
 Write-Host "3. Проверить файлы до и после ffmpeg на разницу качества видео"
-Write-Host "4. Режим 'Видео для Philips Photoframe'"
 $mode = Read-Host "Выберите режим (по умолчанию 2)"
 
-if ($mode -eq "4") {
-    Write-Host "=== ПЕРЕКОДИРОВАНИЕ ВИДЕО ДЛЯ PHOTOFRAME PHILIPS ===" -ForegroundColor Yellow
-    $browserFile = New-Object System.Windows.Forms.OpenFileDialog
-    $browserFile.Title = "Выберите видео для перекодирования"
-
-    if ($browserFile.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
-        $INPUT_PATH = $browserFile.FileName
-        $isContainer = $false
-        Write-Host "Выбран файл: $INPUT_PATH" -ForegroundColor Green
-    } else {
-        Write-Host "Выбор отменен." -ForegroundColor Yellow
-        Pause; exit
-    } 
-
-    ffmpeg -hwaccel auto -i $INPUT_PATH -vf "scale=720:576:force_original_aspect_ratio=decrease,pad=720:576:(ow-iw)/2:(oh-ih)/2,fps=24" -c:v mpeg4 -vtag XVID -b:v 2000k -bf 0 -c:a libmp3lame -b:a 128k -ar 44100 "$env:USERPROFILE\Downloads\For_Philips.avi" 
-    Write-Host "Успех! Ваш файл находится в папке Download. Enter для завершения работы..."
-    Pause; exit
-}
 if ($mode -eq "3") {
     Write-Host "=== ВЫБОР РЕЖИМА ПРОВЕРКИ ===" -ForegroundColor Yellow
     Write-Host "1. Визуально при помощи подсвечивающихся элементов"
